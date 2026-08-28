@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoultryOS — Poultry Operations & Intelligence Platform</title>
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  
+  <!-- Leaflet GIS Map Styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Synthetic Demo Data Watermark Banner -->
+  <div class="demo-banner">
+    <div style="display: flex; align-items: center;">
+      <span class="demo-banner-badge">DEMO ENVIRONMENT</span>
+      <span><b>SYNTHETIC DATA</b> — All figures are synthetic approximations for operational modeling. Not real company figures.</span>
+    </div>
+    <div class="demo-banner-right">
+      <span>Currency: <b>INR (₹)</b></span>
+      <span>Enterprise License: <b>Apex Agro Integrators</b></span>
+      <span>Status: <b style="color:#10B981;">● Real-time Sync Active</b></span>
+    </div>
+  </div>
+
+  <!-- Main App Layout -->
+  <div class="app-layout">
+    
+    <!-- ========================================== -->
+    <!-- LEFT SIDEBAR NAVIGATION                     -->
+    <!-- ========================================== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">P</div>
+        <div class="brand-text">
+          <h1>PoultryOS</h1>
+          <p>Operations & Intelligence</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations Core</div>
+        
+        <div class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Dashboard</span>
+        </div>
+
+        <div class="nav-item" data-view="branches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M9 21v-4h6v4"/></svg>
+          <span>Branches</span>
+          <span class="nav-badge info">3 Hubs</span>
+        </div>
+
+        <div class="nav-item" data-view="farms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Farms</span>
+          <span class="nav-badge info">1,248</span>
+        </div>
+
+        <div class="nav-item" data-view="batches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Batches</span>
+          <span class="nav-badge info">842</span>
+        </div>
+
+        <div class="nav-item" data-view="supervisors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Supervisors</span>
+          <span class="nav-badge info">126</span>
+        </div>
+
+        <div class="nav-item" data-view="farm-visits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Farm Visits</span>
+          <span class="nav-badge warning">Daily Log</span>
+        </div>
+
+        <div class="nav-section-title">Production & Health</div>
+
+        <div class="nav-item" data-view="feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Feed Management</span>
+          <span class="nav-badge danger">Variance</span>
+        </div>
+
+        <div class="nav-item" data-view="health">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Health & Mortality</span>
+          <span class="nav-badge danger">4.8%</span>
+        </div>
+
+        <div class="nav-item" data-view="transport">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Transport & Logistics</span>
+          <span class="nav-badge warning">4 Alert</span>
+        </div>
+
+        <div class="nav-section-title">Executive Intelligence</div>
+
+        <div class="nav-item" data-view="alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Alerts Center</span>
+          <span class="nav-badge danger">7 Open</span>
+        </div>
+
+        <div class="nav-item" data-view="loss-analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Loss Analytics</span>
+          <span class="nav-badge danger">₹48.6L</span>
+        </div>
+
+        <div class="nav-item" data-view="ceo-view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span>CEO Cockpit</span>
+          <span class="nav-badge warning">Priority</span>
+        </div>
+
+        <div class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Reports Generator</span>
+        </div>
+
+        <div class="nav-item" data-view="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Data Privacy & RBAC</span>
+        </div>
+
+        <div class="nav-section-title">System & Integrations</div>
+
+        <div class="nav-item" id="nav-item-integrations" onclick="PoultryApp.openApiKeysModal()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>API Keys & Integrations</span>
+          <span class="nav-badge info" id="sidebar-integ-badge">Active</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar">RV</div>
+        <div class="user-info">
+          <div class="name">Rajesh Varma</div>
+          <div class="role">Chief Operating Officer</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT WRAPPER                        -->
+    <!-- ========================================== -->
+    <div class="main-wrapper">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-selectors">
+            <div class="selector-group">
+              <label>Company</label>
+              <select id="company-selector">
+                <option value="Apex Agro Industries Ltd">Apex Agro Industries Ltd (Poultry Div)</option>
+                <option value="Deccan Broilers Integrated">Deccan Broilers Integrated</option>
+                <option value="Sri Krishna Poultry Farms">Sri Krishna Poultry Farms Ltd</option>
+              </select>
+            </div>
+            
+            <div class="selector-group">
+              <label>Branch</label>
+              <select id="branch-selector">
+                <option value="all">All Regional Hubs (Telangana & AP)</option>
+                <option value="Telangana North">Telangana North (Warangal Hub)</option>
+                <option value="Telangana South">Telangana South (Hyderabad/Nalgonda)</option>
+                <option value="Andhra Coastal">Andhra Coastal (Vijayawada/Guntur)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="global-search" class="search-input" placeholder="Search farm F-1048, batch, supervisor, vehicle...">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-integration-pill" onclick="PoultryApp.openApiKeysModal()" title="Manage API Keys & Live Gateways">
+            <span id="topbar-sms-badge"><span class="status-indicator live"></span> SMS: TWILIO</span>
+            <span style="color:#CBD5E1;">|</span>
+            <span id="topbar-db-badge"><span class="status-indicator live"></span> DB: Firebase</span>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" onclick="PoultryApp.openApiKeysModal()" style="display:flex; align-items:center; gap:6px; font-weight:600;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>API Keys</span>
+          </button>
+
+          <button class="topbar-btn" onclick="PoultryApp.navigateTo('farm-visits')">
+            <span>+ Digital Farm Visit</span>
+          </button>
+          <button class="icon-btn" onclick="PoultryApp.navigateTo('alerts')" title="Alerts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Area -->
+      <main class="content-area">
+
+        <!-- ========================================== -->
+        <!-- 1. DASHBOARD VIEW                          -->
+        <!-- ========================================== -->
+        <div id="view-dashboard" class="view-page active">
+          
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Operations Command Center</h1>
+              <p>Real-time visibility across 1,248 contract broiler farms, supervisors, feed mills and transport logistics.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" onclick="PoultryApp.printReport()">Print Brief</button>
+              <button class="btn btn-primary btn-sm" onclick="PoultryApp.navigateTo('ceo-view')">Executive View</button>
+            </div>
+          </div>
+
+          <!-- Top 4 KPI Metrics -->
+          <div class="kpi-grid">
+            <div class="kpi-card" onclick="PoultryApp.navigateTo('farms')">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Active Farms</span>
+                <div class="kpi-icon">🏡</div>
+              </div>
+              <div class="kpi-value" id="kpi-active-farms">1,248</div>
+              <div class="kpi-subtext">Across 13 Telangana & AP Districts</div>
+            </div>
+
+            <div class="kpi-card" onclick="PoultryApp.navigateTo('batches')">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Birds Under Mgmt</span>
+                <div class="kpi-icon">🐥</div>
+              </div>
+              <div class="kpi-value" id="kpi-birds-mgmt">12.4M</div>
+              <div class="kpi-subtext"><span class="trend-badge positive">↑ 4.2%</span> vs last cycle</div>
+            </div>
+
+            <div class="kpi-card" onclick="PoultryApp.navigateTo('batches')">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Active Batches</span>
+                <div class="kpi-icon">📦</div>
+              </div>
+              <div class="kpi-value" id="kpi-active-batches">842</div>
+              <div class="kpi-subtext">Avg Batch Age: 24.2 Days</div>
+            </div>
+
+            <div class="kpi-card" onclick="PoultryApp.navigateTo('supervisors')">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Supervisors Active</span>
+                <div class="kpi-icon">👥</div>
+              </div>
+              <div class="kpi-value" id="kpi-supervisors-active">119 / 126</div>
+              <div class="kpi-subtext"><span class="trend-badge positive">90.4%</span> GPS Visit Compliance</div>
+            </div>
+          </div>
+
+          <!-- Signature Estimated Operational Exposure Card -->
+          <div class="exposure-card">
+            <div class="exposure-left">
+              <div class="exposure-title">
+                <span>⚠️ Estimated Operational Exposure</span>
+              </div>
+              <div class="exposure-amount" id="kpi-total-exposure">₹48.6 Lakh</div>
+              <div class="exposure-meta">
+                <span>This Month (Cycle 2026-08)</span>
+                <span class="trend-badge positive">↓ 12.4% vs prev month</span>
+              </div>
+              <div class="exposure-synthetic-note">
+                <b>Demo estimate:</b> Calculated from synthetic feed variance, mortality spikes, and FCR deterioration models.
+              </div>
+            </div>
+
+            <div class="exposure-breakdown-grid">
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('Feed Variance')">
+                <span class="exposure-item-title">Feed Variance</span>
+                <span class="exposure-item-value">₹14.2L</span>
+                <span class="exposure-item-pct">29.2% of exposure</span>
+              </div>
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('Excess Mortality')">
+                <span class="exposure-item-title">Excess Mortality</span>
+                <span class="exposure-item-value">₹16.8L</span>
+                <span class="exposure-item-pct">34.6% of exposure</span>
+              </div>
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('FCR Deterioration')">
+                <span class="exposure-item-title">FCR Deterioration</span>
+                <span class="exposure-item-value">₹9.7L</span>
+                <span class="exposure-item-pct">20.0% of exposure</span>
+              </div>
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('Transport & Logistics Variance')">
+                <span class="exposure-item-title">Transport Variance</span>
+                <span class="exposure-item-value">₹3.4L</span>
+                <span class="exposure-item-pct">7.0% of exposure</span>
+              </div>
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('Supervisor Inefficiency')">
+                <span class="exposure-item-title">Supervisor Delay</span>
+                <span class="exposure-item-value">₹2.1L</span>
+                <span class="exposure-item-pct">4.3% of exposure</span>
+              </div>
+              <div class="exposure-item" onclick="PoultryApp.showFormulaModal('Data Quality & Discrepancies')">
+                <span class="exposure-item-title">Data Discrepancies</span>
+                <span class="exposure-item-value">₹2.4L</span>
+                <span class="exposure-item-pct">4.9% of exposure</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Production KPI Row -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Mortality Rate</span>
+                <span class="badge badge-critical">Critical</span>
+              </div>
+              <div class="kpi-value" id="kpi-mortality-rate" style="color:#DC2626;">4.8%</div>
+              <div class="kpi-subtext">Benchmark Target: <b>4.0%</b> (+0.8% Excess)</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Flock FCR</span>
+                <span class="badge badge-warning">Needs Attention</span>
+              </div>
+              <div class="kpi-value" id="kpi-fcr-val" style="color:#D97706;">1.68</div>
+              <div class="kpi-subtext">Benchmark Target: <b>1.60</b> (+0.08 Variance)</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Average Weight</span>
+                <span class="badge badge-healthy">On Track</span>
+              </div>
+              <div class="kpi-value" id="kpi-avg-weight">1.94 kg</div>
+              <div class="kpi-subtext">Harvest Target: <b>2.00 kg</b> (Day 38)</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-card-header">
+                <span class="kpi-label">Feed Conversion Cost</span>
+                <span class="badge badge-neutral">Standard</span>
+              </div>
+              <div class="kpi-value" id="kpi-feed-cost">₹88.50/kg</div>
+              <div class="kpi-subtext">Feed Price Benchmark: <b>₹35.00 / kg</b></div>
+            </div>
+          </div>
+
+          <!-- 30-Day Mortality & FCR Performance Curves -->
+          <div class="charts-grid-2">
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <div class="chart-card-title">
+                  <h3>Mortality Trend (Last 30 Days)</h3>
+                  <p>Daily cumulative flock mortality rate vs 4.0% benchmark</p>
+                </div>
+                <span class="badge badge-critical">Spike Detected</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="chart-mortality-trend"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-header">
+                <div class="chart-card-title">
+                  <h3>FCR Trajectory (Last 30 Days)</h3>
+                  <p>Feed Conversion Ratio actual vs standard Ross 308 curve</p>
+                </div>
+                <span class="badge badge-warning">Needs Adjustment</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="chart-fcr-trend"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Critical Alerts Panel -->
+          <div class="alert-panel">
+            <div class="alert-panel-header">
+              <div>
+                <h2>Critical Operational Exceptions</h2>
+                <p style="font-size:12.5px; color:#64748B;">Immediate supervisor & veterinary intervention required</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="PoultryApp.navigateTo('alerts')">View All 7 Alerts</button>
+            </div>
+            
+            <div class="alert-list">
+              <!-- Alert 1 -->
+              <div class="alert-item-card critical">
+                <div class="alert-item-content">
+                  <div class="alert-item-header">
+                    <span class="badge badge-critical">CRITICAL</span>
+                    <span class="alert-item-title">Farm F-1048 mortality increased +2.4% in the last 24 hours</span>
+                  </div>
+                  <div class="alert-item-details">
+                    Recorded 148 bird deaths today. Ambient shed temperature reached 34°C (Heat stress index exceeded).
+                  </div>
+                  <div class="alert-item-meta">
+                    <span>Farm: <b>F-1048 (Nalgonda)</b></span>
+                    <span>Supervisor: <b>Ramesh Kumar</b></span>
+                    <span>Estimated Exposure: <b style="color:#DC2626;">₹1.82 Lakh</b></span>
+                    <span>Status: <b style="color:#DC2626;">Action Required</b></span>
+                  </div>
+                </div>
+                <div class="alert-item-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="PoultryApp.openFarmDetails('F-1048')">View Farm</button>
+                  <button class="btn btn-danger btn-sm" onclick="PoultryApp.showToast('Dispatched Dr. Ashok Varma (Vet Head) to Farm F-1048', 'success')">Dispatch Vet</button>
+                </div>
+              </div>
+
+              <!-- Alert 2 -->
+              <div class="alert-item-card high">
+                <div class="alert-item-content">
+                  <div class="alert-item-header">
+                    <span class="badge badge-warning">HIGH</span>
+                    <span class="alert-item-title">Unexplained feed variance detected at Farm F-0832</span>
+                  </div>
+                  <div class="alert-item-details">
+                    Expected feed: 8,240 kg | Recorded: 8,720 kg | Unexplained Variance: <b>+480 kg (+5.8%)</b>
+                  </div>
+                  <div class="alert-item-meta">
+                    <span>Farm: <b>F-0832 (Rangareddy)</b></span>
+                    <span>Supervisor: <b>M. Nageshwar Reddy</b></span>
+                    <span>Estimated Exposure: <b style="color:#D97706;">₹16,800</b></span>
+                  </div>
+                </div>
+                <div class="alert-item-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="PoultryApp.openFeedInvestigationModal('F-0832')">Investigate</button>
+                </div>
+              </div>
+
+              <!-- Alert 3 -->
+              <div class="alert-item-card medium">
+                <div class="alert-item-content">
+                  <div class="alert-item-header">
+                    <span class="badge badge-info">MEDIUM</span>
+                    <span class="alert-item-title">Supervisor scheduled farm inspection overdue</span>
+                  </div>
+                  <div class="alert-item-details">
+                    Farm F-0921 (Warangal) scheduled visit was 10:00 AM. Geofence timestamp not verified for 48 hours.
+                  </div>
+                  <div class="alert-item-meta">
+                    <span>Supervisor: <b>T. Ravinder Reddy</b></span>
+                    <span>Estimated Exposure: <b>₹8,500</b></span>
+                  </div>
+                </div>
+                <div class="alert-item-actions">
+                  <button class="btn btn-secondary btn-sm" onclick="PoultryApp.openSmsDispatchModal('Supervisor T. Ravinder Reddy (Warangal)', '+91 98480 34821', 'overdue')">📱 Contact Supervisor</button>
+                  <button class="btn btn-primary btn-sm" onclick="PoultryApp.showToast('Escalated to Area Manager K. Anand', 'success')">Escalate</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regional GIS Farm Map (Telangana & AP) -->
+          <div class="map-view-container">
+            <div class="map-canvas-card">
+              <div id="gis-map"></div>
+            </div>
+            
+            <div class="map-sidebar-card">
+              <h3>Regional Farm Density</h3>
+              <p style="font-size:12px; color:#64748B;">Interactive GIS map showing 1,248 synthetic broiler farms across Telangana and Andhra Pradesh.</p>
+              
+              <div class="map-stat-box">
+                <span style="font-size:11px; color:#64748B; font-weight:700; text-transform:uppercase;">Map Legend & Status</span>
+                <div style="display:flex; align-items:center; gap:8px; font-size:12px; margin-top:4px;">
+                  <span style="width:10px; height:10px; border-radius:50%; background:#059669; display:inline-block;"></span>
+                  <span>Healthy Farms (1,084)</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:12px; margin-top:4px;">
+                  <span style="width:10px; height:10px; border-radius:50%; background:#D97706; display:inline-block;"></span>
+                  <span>Needs Attention (118)</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; font-size:12px; margin-top:4px;">
+                  <span style="width:10px; height:10px; border-radius:50%; background:#DC2626; display:inline-block;"></span>
+                  <span>Critical Spikes (46)</span>
+                </div>
+              </div>
+
+              <div class="map-stat-box">
+                <span style="font-size:11px; color:#64748B; font-weight:700; text-transform:uppercase;">Quick Hub Filter</span>
+                <select id="map-hub-filter" class="form-control" style="margin-top:6px;" onchange="PoultryMap.filterMap(this.value, 'all')">
+                  <option value="all">All Districts (Telangana & AP)</option>
+                  <option value="Warangal">Warangal District</option>
+                  <option value="Karimnagar">Karimnagar District</option>
+                  <option value="Nalgonda">Nalgonda District</option>
+                  <option value="Rangareddy">Rangareddy District</option>
+                  <option value="Vijayawada">Vijayawada Hub</option>
+                </select>
+              </div>
+
+              <div style="background:#F8FAFC; border:1px dashed #CBD5E1; padding:10px; border-radius:6px; font-size:11px; color:#64748B;">
+                💡 <b>Click any map pin</b> to inspect farm bird counts, live mortality rate, FCR, and open the full 7-tab farm profile.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. BRANCHES VIEW                           -->
+        <!-- ========================================== -->
+        <div id="view-branches" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Regional Branches & Production Hubs</h1>
+              <p>Operational zones covering integration networks in Telangana and Coastal Andhra Pradesh.</p>
+            </div>
+          </div>
+          <div id="branches-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;"></div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. FARMS DIRECTORY VIEW                    -->
+        <!-- ========================================== -->
+        <div id="view-farms" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Contract Broiler Farms Registry</h1>
+              <p>Master ledger of 1,248 active contract farmer agreements with live production and risk scoring.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" onclick="PoultryApp.exportCSV()">Export Excel</button>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-controls">
+              <div class="table-filters">
+                <select id="farm-filter-district" class="filter-select">
+                  <option value="all">All Districts</option>
+                  <option value="Warangal">Warangal</option>
+                  <option value="Karimnagar">Karimnagar</option>
+                  <option value="Nalgonda">Nalgonda</option>
+                  <option value="Rangareddy">Rangareddy</option>
+                  <option value="Medchal">Medchal</option>
+                  <option value="Khammam">Khammam</option>
+                  <option value="Vijayawada">Vijayawada</option>
+                  <option value="Guntur">Guntur</option>
+                </select>
+
+                <select id="farm-filter-risk" class="filter-select">
+                  <option value="all">All Risk Levels</option>
+                  <option value="Critical">Critical Alert</option>
+                  <option value="High">Needs Attention</option>
+                  <option value="Low">Healthy / Low Risk</option>
+                </select>
+              </div>
+
+              <div id="farms-count-label" style="font-size:12.5px; color:#64748B;">Showing 1-25 of 1,248 farms</div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Farm ID</th>
+                    <th>Farmer Name</th>
+                    <th>District</th>
+                    <th>Supervisor</th>
+                    <th>Live Birds</th>
+                    <th>Batch</th>
+                    <th>Mortality %</th>
+                    <th>FCR</th>
+                    <th>Last Visit</th>
+                    <th>Risk</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="farms-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 4. BATCH MANAGEMENT VIEW                   -->
+        <!-- ========================================== -->
+        <div id="view-batches" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Active Broiler Batches (842 Batches)</h1>
+              <p>End-to-end flock lifecycle tracking from Day-Old Chick placement to harvest lifting.</p>
+            </div>
+          </div>
+
+          <!-- Batch Lifecycle Stepper -->
+          <div class="kpi-card" style="padding:20px 30px;">
+            <h3 style="font-size:14px; margin-bottom:4px;">Standard Broiler Production Lifecycle (40-Day Target Cycle)</h3>
+            <div class="lifecycle-stepper">
+              <div class="step-node completed">
+                <div class="step-icon-circle">✓</div>
+                <div class="step-label">Placement</div>
+                <div class="step-sub">Day 0 (DOC Check)</div>
+              </div>
+              <div class="step-node completed">
+                <div class="step-icon-circle">✓</div>
+                <div class="step-label">Starter Feed</div>
+                <div class="step-sub">Day 1-10 (Pre-starter)</div>
+              </div>
+              <div class="step-node active">
+                <div class="step-icon-circle">3</div>
+                <div class="step-label">Vaccination & Grower</div>
+                <div class="step-sub">Day 11-24 (ND + IBD)</div>
+              </div>
+              <div class="step-node">
+                <div class="step-icon-circle">4</div>
+                <div class="step-label">Finisher Growth</div>
+                <div class="step-sub">Day 25-35 (Weight Gain)</div>
+              </div>
+              <div class="step-node">
+                <div class="step-icon-circle">5</div>
+                <div class="step-label">Harvest Lifting</div>
+                <div class="step-sub">Day 36-40 (Target 2.0kg)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Batch ID</th>
+                    <th>Farm</th>
+                    <th>District</th>
+                    <th>Placement</th>
+                    <th>Placed</th>
+                    <th>Current</th>
+                    <th>Age</th>
+                    <th>Weight</th>
+                    <th>Mortality</th>
+                    <th>FCR</th>
+                    <th>Harvest ETA</th>
+                    <th>Stage</th>
+                  </tr>
+                </thead>
+                <tbody id="batches-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 5. SUPERVISORS MANAGEMENT VIEW             -->
+        <!-- ========================================== -->
+        <div id="view-supervisors" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Field Supervisor Management (126 Officers)</h1>
+              <p>GPS geofenced visit verification, route distance tracking, and compliance scoring.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Officers</span>
+              <div class="kpi-value">126</div>
+              <div class="kpi-subtext">Active Field Staff</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Active Today</span>
+              <div class="kpi-value" style="color:#059669;">119</div>
+              <div class="kpi-subtext">7 on scheduled leave</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Scheduled Visits</span>
+              <div class="kpi-value">1,540</div>
+              <div class="kpi-subtext">1,392 Completed (90.4%)</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Pending / Overdue</span>
+              <div class="kpi-value" style="color:#D97706;">148</div>
+              <div class="kpi-subtext">Alerts generated</div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Supervisor Name & ID</th>
+                    <th>Assigned District</th>
+                    <th>Farms Assigned</th>
+                    <th>Scheduled</th>
+                    <th>Completed</th>
+                    <th>Pending</th>
+                    <th>Distance Travelled</th>
+                    <th>Compliance Rate</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="supervisors-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 6. DIGITAL FARM VISIT WORKFLOW             -->
+        <!-- ========================================== -->
+        <div id="view-farm-visits" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Digital Farm Inspection & Verification System</h1>
+              <p>Replaces paper logbooks with tamper-proof GPS, timestamp, and photograph verified field submissions.</p>
+            </div>
+          </div>
+
+          <div class="visit-form-card">
+            <div style="border-bottom: 1px solid #E2E8F0; padding-bottom: 14px;">
+              <h3 style="font-size:16px;">Execute Geofenced Farm Inspection</h3>
+              <p style="font-size:12px; color:#64748B;">Select farm, verify automated GPS lock, record measurements and submit.</p>
+            </div>
+
+            <!-- Farm Selector & Context -->
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Select Target Farm for Inspection</label>
+                <select id="visit-farm-select" class="form-control" onchange="PoultryVisits.startNewVisit(this.value)">
+                  <option value="F-1048">Farm F-1048 — Balaraju Varma (Nalgonda) [Spike Alert]</option>
+                  <option value="F-0832">Farm F-0832 — Mahesh Goud (Rangareddy) [Feed Variance]</option>
+                  <option value="F-1001">Farm F-1001 — Ramesh Kumar (Warangal)</option>
+                  <option value="F-1014">Farm F-1014 — Suresh Reddy (Rangareddy)</option>
+                </select>
+              </div>
+
+              <div id="visit-farm-info-summary" style="background:#F8FAFC; padding:12px; border-radius:6px; border:1px solid #E2E8F0;">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Verification Status Badges -->
+            <div class="verification-badges-row">
+              <div id="gps-verify-badge" class="verify-item">
+                <span>📡 Acquiring Geofence Lock...</span>
+              </div>
+              <div id="timestamp-verify-badge" class="verify-item">
+                <span>⏳ Locking NTP Timestamp...</span>
+              </div>
+            </div>
+
+            <!-- Camera Snapshot Simulator -->
+            <div class="form-group">
+              <label>Shed Condition & Flock Snapshot (Camera Verification)</label>
+              <div id="visit-camera-box" class="camera-preview-box" onclick="PoultryVisits.triggerCameraSnap()">
+                <div style="font-size: 28px; color: #64748B;">📷</div>
+                <div style="font-size: 13px; font-weight: 600;">Tap to Capture Shed / Bird Condition Photo</div>
+                <div style="font-size: 11px; color: #94A3B8;">Automatic digital geotagging and EXIF signature</div>
+              </div>
+            </div>
+
+            <!-- Operational Input Fields -->
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Live Bird Count (Actual Headcount)</label>
+                <input type="number" id="visit-bird-count" class="form-control" value="11840">
+              </div>
+              <div class="form-group">
+                <label>Today's Mortality (Deaths in last 24h)</label>
+                <input type="number" id="visit-today-deaths" class="form-control" value="12">
+              </div>
+              <div class="form-group">
+                <label>Closing Feed Stock (Bags in Silo)</label>
+                <input type="number" id="visit-feed-stock" class="form-control" value="84">
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Shed Temperature (°C)</label>
+                <input type="number" step="0.1" id="visit-temp" class="form-control" value="30.2">
+              </div>
+              <div class="form-group">
+                <label>Relative Humidity (%)</label>
+                <input type="number" id="visit-humidity" class="form-control" value="62">
+              </div>
+              <div class="form-group">
+                <label>Water pH Reading</label>
+                <input type="number" step="0.1" id="visit-water-ph" class="form-control" value="7.1">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label>Vaccination / Medication Administered</label>
+                <select id="visit-vaccine-select" class="form-control">
+                  <option value="ND Lasota Booster (Verified)">ND Lasota Booster (Verified)</option>
+                  <option value="IBD Intermediate Plus (Verified)">IBD Intermediate Plus (Verified)</option>
+                  <option value="Water Acidifier & Probiotics">Water Acidifier & Probiotics</option>
+                  <option value="None scheduled today">None scheduled today</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Supervisor Field Remarks</label>
+                <input type="text" id="visit-remarks" class="form-control" value="Flock uniform, ventilation running, feed pan clean.">
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+              <button class="btn btn-secondary" onclick="PoultryVisits.startNewVisit('F-1048')">Reset Form</button>
+              <button class="btn btn-primary" onclick="PoultryVisits.submitVisit(event)">Submit Verified Visit</button>
+            </div>
+          </div>
+
+          <!-- Historical Visit Log -->
+          <div class="table-card" style="margin-top:16px;">
+            <div style="padding:14px 20px; border-bottom:1px solid #E2E8F0; font-weight:700;">Recent Verified Supervisor Submissions</div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Visit ID</th>
+                    <th>Farm</th>
+                    <th>Supervisor</th>
+                    <th>District</th>
+                    <th>Timestamp</th>
+                    <th>Verification</th>
+                    <th>Bird Count</th>
+                    <th>Today Deaths</th>
+                    <th>Feed Stock</th>
+                    <th>Temp/Humidity</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="visits-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 7. FEED MANAGEMENT VIEW                    -->
+        <!-- ========================================== -->
+        <div id="view-feed" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Feed Management & Silo Reconciliation</h1>
+              <p>Feed mill dispatch audit, transport receipt verification, and breed curve variance analysis.</p>
+            </div>
+          </div>
+
+          <!-- Feed Supply Flow Diagram -->
+          <div class="flow-diagram-container">
+            <div class="flow-step-card">
+              <span style="font-size:11px; color:#64748B; font-weight:700;">1. FEED MILL DISPATCH</span>
+              <strong style="font-size:14px;">18,420 MT Issued</strong>
+              <span style="font-size:11px; color:#059669;">Weighbridge Verified</span>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-card">
+              <span style="font-size:11px; color:#64748B; font-weight:700;">2. LOGISTICS TRANSIT</span>
+              <strong style="font-size:14px;">48 Vehicles</strong>
+              <span style="font-size:11px; color:#059669;">GPS Monitored</span>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-card flagged">
+              <span style="font-size:11px; color:#DC2626; font-weight:700;">3. FARM SILO RECEIPT</span>
+              <strong style="font-size:14px;">18,140 MT Received</strong>
+              <span style="font-size:11px; color:#DC2626;">-280 MT Variance (1.5%)</span>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-card">
+              <span style="font-size:11px; color:#64748B; font-weight:700;">4. DAILY FEEDING</span>
+              <strong style="font-size:14px;">17,620 MT Consumed</strong>
+              <span style="font-size:11px; color:#D97706;">Breed Standard 17,200 MT</span>
+            </div>
+            <div class="flow-arrow">➔</div>
+            <div class="flow-step-card">
+              <span style="font-size:11px; color:#64748B; font-weight:700;">5. CLOSING STOCK</span>
+              <strong style="font-size:14px;">520 MT in Silos</strong>
+              <span style="font-size:11px; color:#059669;">Audit Status: Active</span>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Farm ID</th>
+                    <th>Issued (kg)</th>
+                    <th>Expected (kg)</th>
+                    <th>Actual Consumed (kg)</th>
+                    <th>Unexplained Variance</th>
+                    <th>Cost/kg</th>
+                    <th>Est. Exposure</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="feed-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 8. HEALTH & MORTALITY VIEW                 -->
+        <!-- ========================================== -->
+        <div id="view-health" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Health, Vaccination & Mortality Intelligence</h1>
+              <p>District-level disease surveillance, veterinary prescription logs, and threshold spike triggers.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Cumulative Deaths</span>
+              <div class="kpi-value">595,200</div>
+              <div class="kpi-subtext">Across 12.4M Placed Birds</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Flock Mortality %</span>
+              <div class="kpi-value" style="color:#DC2626;">4.80%</div>
+              <div class="kpi-subtext">Target: 4.00% (+0.80% Excess)</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Excess Mortality Birds</span>
+              <div class="kpi-value">99,200</div>
+              <div class="kpi-subtext">Beyond 4.0% Standard Allowance</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Estimated Exposure</span>
+              <div class="kpi-value" style="color:#DC2626;">₹16.8 Lakh</div>
+              <div class="kpi-subtext">@ ₹125 Contribution / Bird</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 9. TRANSPORT & LOGISTICS VIEW              -->
+        <!-- ========================================== -->
+        <div id="view-transport" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Transport & Logistics Surveillance</h1>
+              <p>Fleet tracking for Day-Old Chicks, bulk feed delivery, and live bird harvest transit shrinkage.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Active Vehicles</span>
+              <div class="kpi-value">48</div>
+              <div class="kpi-subtext">Fleet in Operation</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Vehicles In Transit</span>
+              <div class="kpi-value" style="color:#2563EB;">32</div>
+              <div class="kpi-subtext">142,000 Birds on Road</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Delivery Exceptions</span>
+              <div class="kpi-value" style="color:#DC2626;">4</div>
+              <div class="kpi-subtext">Quantity Variances Logged</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Transit Mortality</span>
+              <div class="kpi-value">0.22%</div>
+              <div class="kpi-subtext">Benchmark Target: &lt;0.30%</div>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vehicle & Driver</th>
+                    <th>Cargo Type</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Loaded</th>
+                    <th>Received</th>
+                    <th>Variance</th>
+                    <th>Exposure</th>
+                    <th>ETA</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transport-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 10. ALERTS CENTER VIEW                     -->
+        <!-- ========================================== -->
+        <div id="view-alerts" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Centralized Operational Alert Center</h1>
+              <p>Prioritized exception queue categorized across mortality, feed, logistics, and supervisor compliance.</p>
+            </div>
+          </div>
+
+          <div id="alerts-list-container" class="alert-list"></div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 11. OPERATIONAL LOSS INTELLIGENCE (SIGNATURE) -->
+        <!-- ========================================== -->
+        <div id="view-loss-analytics" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Operational Loss Intelligence & Exposure Modeling</h1>
+              <p>Quantify where operational value leaks and audit formula exposure across production stages.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" onclick="PoultryApp.exportCSV()">Export Loss Audit</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Estimated Exposure</span>
+              <div class="kpi-value" style="color:#DC2626;">₹48.6 Lakh</div>
+              <div class="kpi-subtext">Monthly Cycle Potential Leakage</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Recoverable / Corrected</span>
+              <div class="kpi-value" style="color:#059669;">₹28.5 Lakh</div>
+              <div class="kpi-subtext">Recovered via Feed & Vet Action</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Open Active Exposure</span>
+              <div class="kpi-value" style="color:#D97706;">₹20.1 Lakh</div>
+              <div class="kpi-subtext">Under Active Investigation</div>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Exposure Reduction</span>
+              <div class="kpi-value" style="color:#059669;">↓ 12.4%</div>
+              <div class="kpi-subtext">Compared to Previous Cycle</div>
+            </div>
+          </div>
+
+          <!-- Financial Exposure Waterfall Chart -->
+          <div class="waterfall-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h3 style="font-size:16px; font-weight:700;">Operational Value Leakage Waterfall (₹ Lakhs)</h3>
+                <p style="font-size:12px; color:#64748B;">Breakdown from gross expected production revenue to realized operational net margin.</p>
+              </div>
+              <span class="badge badge-info">Mathematical Simulation</span>
+            </div>
+            <div class="chart-container" style="height:280px;">
+              <canvas id="chart-loss-waterfall"></canvas>
+            </div>
+          </div>
+
+          <!-- Granular Breakdown Table -->
+          <div class="table-card">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Operational Problem Category</th>
+                    <th>Est. Exposure</th>
+                    <th>% of Total</th>
+                    <th>Trend</th>
+                    <th>Status</th>
+                    <th>Corrected to Date</th>
+                    <th>Calculation Logic</th>
+                  </tr>
+                </thead>
+                <tbody id="loss-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 12. CEO / CFO EXECUTIVE COCKPIT            -->
+        <!-- ========================================== -->
+        <div id="view-ceo-view" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Executive Management Command Cockpit</h1>
+              <p>Synthesized strategic summary for CEO, CFO, and Executive Operations Committee.</p>
+            </div>
+          </div>
+
+          <!-- Where should management act today? -->
+          <div class="alert-panel" style="border-left: 5px solid #2563EB;">
+            <h3 style="font-size:16px; color:#0F172A;">Where Should Management Act Today?</h3>
+            <p style="font-size:12.5px; color:#64748B;">Top 3 operational risk priorities identified by anomaly detection algorithms.</p>
+            
+            <div class="alert-list" style="margin-top:10px;">
+              <div class="ceo-alert-item critical">
+                <div>
+                  <strong style="color:#DC2626; font-size:14px;">1. Farm F-1048 (Nalgonda Hub)</strong>
+                  <div style="font-size:12px; color:#475569;">Mortality spike +2.4% in 24 hours. High ambient shed temperature (34°C).</div>
+                  <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Supervisor: Ramesh Kumar | Batch: B-NAL-1048 (Day 32)</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:16px; font-weight:800; color:#DC2626;">₹1.82 Lakh</div>
+                  <button class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="PoultryApp.openFarmDetails('F-1048')">Review Farm</button>
+                </div>
+              </div>
+
+              <div class="ceo-alert-item" style="border-left:4px solid #D97706; background:#FFFBEB;">
+                <div>
+                  <strong style="color:#D97706; font-size:14px;">2. Farm F-0832 (Rangareddy Hub)</strong>
+                  <div style="font-size:12px; color:#475569;">Feed consumption variance +480 kg recorded above standard breed curve.</div>
+                  <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Supervisor: M. Nageshwar Reddy | Closing Stock: 64 Bags</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:16px; font-weight:800; color:#D97706;">₹16,800</div>
+                  <button class="btn btn-secondary btn-sm" style="margin-top:4px;" onclick="PoultryApp.openFeedInvestigationModal('F-0832')">Audit Silo</button>
+                </div>
+              </div>
+
+              <div class="ceo-alert-item" style="border-left:4px solid #2563EB; background:#EFF6FF;">
+                <div>
+                  <strong style="color:#2563EB; font-size:14px;">3. Transport Vehicle AP-16-TX-4921 (DOC Logistics)</strong>
+                  <div style="font-size:12px; color:#475569;">Live chick delivery variance of -120 chicks at Farm F-1048 (Transit mortality 0.96%).</div>
+                  <div style="font-size:11px; color:#94A3B8; margin-top:2px;">Driver: K. Yadaiah | Hatchery Unit 3 Warangal</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:16px; font-weight:800; color:#2563EB;">₹15,000</div>
+                  <button class="btn btn-secondary btn-sm" style="margin-top:4px;" onclick="PoultryApp.openTransportInvestigationModal('AP-16-TX-4921')">Audit Trip</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 10 Risky Farms Table -->
+          <div class="table-card">
+            <div style="padding:14px 20px; border-bottom:1px solid #E2E8F0; font-weight:700;">Top 10 High-Risk Farms Ranking</div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Farm ID</th>
+                    <th>Farmer</th>
+                    <th>District</th>
+                    <th>Supervisor</th>
+                    <th>Mortality %</th>
+                    <th>FCR</th>
+                    <th>Est. Exposure</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ceo-risky-farms-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 13. REPORTS GENERATOR VIEW                 -->
+        <!-- ========================================== -->
+        <div id="view-reports" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Enterprise Operations Report Generator</h1>
+              <p>Automated operational dossiers, reconciliation audits, and production performance reports.</p>
+            </div>
+          </div>
+
+          <div class="kpi-card" style="padding:22px;">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label>Select Report Dossier</label>
+                <select id="report-type-select" class="form-control">
+                  <option value="Daily Operations Report">Daily Operations Report</option>
+                  <option value="Farm Performance Report">Farm Performance Report</option>
+                  <option value="Supervisor Performance Audit">Supervisor Performance Audit</option>
+                  <option value="Feed Reconciliation Ledger">Feed Reconciliation Ledger</option>
+                  <option value="Mortality & Health Report">Mortality & Health Report</option>
+                  <option value="FCR Efficiency Report">FCR Efficiency Report</option>
+                  <option value="Transport Exception Report">Transport Exception Report</option>
+                  <option value="Operational Loss Intelligence Report">Operational Loss Intelligence Report</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Date Range / Production Cycle</label>
+                <select class="form-control">
+                  <option>Current Active Cycle (August 2026)</option>
+                  <option>Last 30 Days (Rolling)</option>
+                  <option>Previous Cycle (July 2026)</option>
+                  <option>Year-to-Date (FY 2026-27)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Regional Zone / Hub</label>
+                <select class="form-control">
+                  <option>All Zones (Telangana & Andhra Pradesh)</option>
+                  <option>Telangana North Hub (Warangal)</option>
+                  <option>Telangana South Hub (Hyderabad/Nalgonda)</option>
+                  <option>Andhra Coastal Hub (Vijayawada)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+              <button class="btn btn-secondary" onclick="PoultryApp.exportCSV()">Export Excel (CSV)</button>
+              <button class="btn btn-primary" onclick="PoultryApp.printReport()">Print / Export PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 14. DATA PRIVACY & RBAC VIEW               -->
+        <!-- ========================================== -->
+        <div id="view-privacy" class="view-page">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>Company Data Ownership & Privacy Assurance</h1>
+              <p>Enterprise isolation architecture and granular Role-Based Access Control (RBAC).</p>
+            </div>
+          </div>
+
+          <div class="kpi-card" style="padding:22px; border-left:4px solid #059669;">
+            <h3 style="font-size:16px; color:#065F46;">🔒 Company Data Ownership Guarantee</h3>
+            <ul style="margin:12px 0 0 20px; font-size:13px; color:#334155; line-height:1.7;">
+              <li><b>Strict Enterprise Isolation:</b> Your company data remains completely private. No competitor or external third party can access company-specific operational metrics.</li>
+              <li><b>Farmer View Isolation:</b> Contract farmers only view their own authorized shed parameters and batch statements.</li>
+              <li><b>Executive Permission Matrix:</b> Management maintains cryptographic control over role assignments and field access.</li>
+            </ul>
+          </div>
+
+          <div class="table-card">
+            <div style="padding:14px 20px; border-bottom:1px solid #E2E8F0; font-weight:700;">Role-Based Access Control (RBAC) Matrix</div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Role Title</th>
+                    <th>Permissions Scope</th>
+                    <th>Financial Exposure Access</th>
+                    <th>Field Visit Submission</th>
+                    <th>Farm Audit Controls</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>CEO / CFO / MD</b></td>
+                    <td>Enterprise-wide (All Branches)</td>
+                    <td><b style="color:#059669;">Full Access</b></td>
+                    <td>Read-only</td>
+                    <td>Executive Override</td>
+                  </tr>
+                  <tr>
+                    <td><b>Chief Operating Officer (COO)</b></td>
+                    <td>Enterprise-wide</td>
+                    <td><b style="color:#059669;">Full Access</b></td>
+                    <td>Approve / Audit</td>
+                    <td>Full Management</td>
+                  </tr>
+                  <tr>
+                    <td><b>Area Production Manager</b></td>
+                    <td>Assigned Branch / Hub</td>
+                    <td>Branch Level</td>
+                    <td>Approve Visits</td>
+                    <td>Manage Supervisors</td>
+                  </tr>
+                  <tr>
+                    <td><b>Field Supervisor</b></td>
+                    <td>Assigned 8-14 Farms</td>
+                    <td>Restricted</td>
+                    <td><b style="color:#059669;">Execute & Submit</b></td>
+                    <td>Log Observations</td>
+                  </tr>
+                  <tr>
+                    <td><b>Veterinary Doctor</b></td>
+                    <td>Regional Flock Surveillance</td>
+                    <td>Restricted</td>
+                    <td>Post-Mortem & Rx</td>
+                    <td>Quarantine / Rx</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: FARM DETAILS DRAWER (7 TABS)        -->
+  <!-- ========================================== -->
+  <div id="farm-detail-drawer" class="drawer-overlay">
+    <div class="drawer-container">
+      <div class="drawer-header">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <h2 id="drawer-farm-id">Farm F-1048</h2>
+            <div id="drawer-farm-status-badge"></div>
+          </div>
+          <p id="drawer-farm-farmer" style="font-size:12.5px; color:#64748B; margin-top:2px;">Balaraju Varma • Kothapet Village, Nalgonda</p>
+        </div>
+        <button class="modal-close-btn" onclick="PoultryApp.closeFarmDetails()">&times;</button>
+      </div>
+
+      <!-- Drawer Tabs -->
+      <div class="nav-tabs">
+        <button class="nav-tab-btn active" data-tab="overview">Overview</button>
+        <button class="nav-tab-btn" data-tab="production">Production</button>
+        <button class="nav-tab-btn" data-tab="feed">Feed</button>
+        <button class="nav-tab-btn" data-tab="mortality">Mortality</button>
+        <button class="nav-tab-btn" data-tab="health">Health & Vaccine</button>
+        <button class="nav-tab-btn" data-tab="visits">Visits Log</button>
+        <button class="nav-tab-btn" data-tab="exposure" style="color:#DC2626;">Financial Exposure</button>
+      </div>
+
+      <div class="drawer-body">
+        
+        <!-- Tab 1: Overview -->
+        <div id="tab-pane-overview" class="tab-pane active">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; background:#F8FAFC; padding:16px; border-radius:8px; border:1px solid #E2E8F0;">
+            <div><span style="color:#64748B; font-size:11.5px;">Location</span><div id="df-location" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Farmer Contact</span><div id="df-farmer" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Assigned Supervisor</span><div id="df-supervisor" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Active Batch</span><div id="df-batch" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Birds Placed</span><div id="df-placed" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Current Live Birds</span><div id="df-current" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Mortality Rate</span><div id="df-mortality" style="font-weight:600; color:#DC2626;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Flock FCR</span><div id="df-fcr" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Average Bird Weight</span><div id="df-weight" style="font-weight:600;">-</div></div>
+            <div><span style="color:#64748B; font-size:11.5px;">Feed Consumed</span><div id="df-feed-consumed" style="font-weight:600;">-</div></div>
+          </div>
+          <div>
+            <span style="color:#64748B; font-size:11.5px;">Last Inspection</span>
+            <div id="df-last-visit" style="font-weight:600; color:#059669;">-</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Production -->
+        <div id="tab-pane-production" class="tab-pane">
+          <h4>Batch Growth Curve vs Standard Ross 308</h4>
+          <div class="chart-container" style="height:220px;">
+            <canvas id="drawer-batch-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Tab 3: Feed -->
+        <div id="tab-pane-feed" class="tab-pane">
+          <h4>Silo & Consumption Ledger</h4>
+          <p style="font-size:12px; color:#64748B;">Reconciliation of dispatched feed vs theoretical feed requirement.</p>
+          <div style="background:#F8FAFC; padding:14px; border-radius:6px; border:1px solid #E2E8F0;">
+            <div>Standard Feed Curve: <b>8,240 kg</b></div>
+            <div>Recorded Feed Lifted: <b>8,720 kg</b></div>
+            <div style="color:#DC2626; font-weight:700; margin-top:4px;">Unexplained Feed Variance: +480 kg (+5.8%)</div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Mortality -->
+        <div id="tab-pane-mortality" class="tab-pane">
+          <h4>Flock Mortality Progression</h4>
+          <p style="font-size:12px; color:#64748B;">Cumulative mortality 6.2% vs target benchmark 4.0%.</p>
+        </div>
+
+        <!-- Tab 5: Health -->
+        <div id="tab-pane-health" class="tab-pane">
+          <h4>Vaccination & Veterinary Treatments</h4>
+          <ul style="font-size:13px; line-height:1.8; margin-left:20px;">
+            <li>Day 0: Marek's + HVT (Hatchery) ✓</li>
+            <li>Day 7: ND Lasota Eyedrop ✓</li>
+            <li>Day 14: IBD Georgia Booster (Verified) ✓</li>
+            <li>Day 28: Water Acidifier + Vitamin C (Heat stress mitigation) ✓</li>
+          </ul>
+        </div>
+
+        <!-- Tab 6: Visits -->
+        <div id="tab-pane-visits" class="tab-pane">
+          <h4>GPS Verified Supervisor Visit History</h4>
+          <div style="font-size:12.5px; line-height:1.7;">
+            <div>● <b>Today, 10:45 AM</b> — Ramesh Kumar (GPS Accuracy ±3.8m) — 12 deaths recorded</div>
+            <div>● <b>Yesterday, 02:15 PM</b> — Ramesh Kumar (GPS Accuracy ±4.1m) — 48 deaths recorded</div>
+          </div>
+        </div>
+
+        <!-- Tab 7: Financial Exposure -->
+        <div id="tab-pane-exposure" class="tab-pane">
+          <div style="background:#FEF2F2; border:1px solid #FECACA; padding:16px; border-radius:8px;">
+            <h3 style="color:#991B1B; font-size:15px;">Estimated Operational Exposure Breakdown</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; font-size:13px;">
+              <div>Feed Variance: <b id="exp-feed" style="color:#DC2626;">-</b></div>
+              <div>Excess Mortality: <b id="exp-mortality" style="color:#DC2626;">-</b></div>
+              <div>FCR Deterioration: <b id="exp-fcr" style="color:#DC2626;">-</b></div>
+              <div>Transport Discrepancy: <b id="exp-transport" style="color:#DC2626;">-</b></div>
+            </div>
+            <div style="border-top:1px solid #FECACA; margin-top:12px; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:#991B1B;">Total Estimated Exposure:</span>
+              <span id="exp-total" style="font-size:20px; font-weight:800; color:#DC2626;">-</span>
+            </div>
+          </div>
+          <p style="font-size:11px; color:#64748B; margin-top:6px;">
+            * Demo estimate. Actual financial exposure requires company-verified production and feed cost inputs.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="PoultryApp.closeFarmDetails()">Close Profile</button>
+        <button class="btn btn-primary" onclick="PoultryVisits.startNewVisit('F-1048'); PoultryApp.closeFarmDetails(); PoultryApp.navigateTo('farm-visits');">Conduct Farm Visit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: FEED INVESTIGATION                  -->
+  <!-- ========================================== -->
+  <div id="feed-investigate-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Unexplained Feed Variance Investigation</h2>
+        <button class="modal-close-btn" onclick="PoultryApp.closeFeedInvestigationModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#475569;">
+          Farm: <strong id="fim-farm-id">F-0832</strong><br>
+          Unexplained Variance: <strong id="fim-variance" style="color:#DC2626;">+480 kg</strong><br>
+          Estimated Exposure: <strong id="fim-exposure" style="color:#DC2626;">₹16,800</strong>
+        </p>
+
+        <div class="form-group">
+          <label>Select Audit Finding / Root Cause</label>
+          <select class="form-control">
+            <option>Feeder Pan Adjustment Spillage (Litter Feed Loss)</option>
+            <option>Weighbridge Tare Discrepancy at Feed Mill</option>
+            <option>Moisture & Bag Spillage during Unloading</option>
+            <option>Manual Bag Count Entry Mismatch</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Audit Notes & Recommended Corrective Action</label>
+          <textarea class="form-control" rows="3" placeholder="Enter auditor remarks..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="PoultryApp.closeFeedInvestigationModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="PoultryApp.showToast('✓ Feed audit recorded and corrective action dispatched', 'success'); PoultryApp.closeFeedInvestigationModal();">Save Audit Finding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: TRANSPORT INVESTIGATION             -->
+  <!-- ========================================== -->
+  <div id="transport-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Delivery Exception Audit</h2>
+        <button class="modal-close-btn" onclick="PoultryApp.closeTransportInvestigationModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:#475569;">
+          Vehicle: <strong id="tm-vehicle">AP-16-TX-4921</strong><br>
+          Quantity Variance: <strong id="tm-variance" style="color:#DC2626;">-120 units</strong><br>
+          Logged Reason: <span id="tm-reason">Transit Heat Mortality</span><br>
+          Estimated Exposure: <strong id="tm-exposure" style="color:#DC2626;">₹15,000</strong>
+        </p>
+        <div class="form-group">
+          <label>Audit Action</label>
+          <select class="form-control">
+            <option>Approve Verified Transit Mortality Loss</option>
+            <option>Request Weighbridge Ticket Verification</option>
+            <option>Driver Tally Audit Required</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="PoultryApp.closeTransportInvestigationModal()">Close</button>
+        <button class="btn btn-primary" onclick="PoultryApp.showToast('✓ Logistics exception logged', 'success'); PoultryApp.closeTransportInvestigationModal();">Confirm Audit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: FORMULA CALCULATION LOGIC           -->
+  <!-- ========================================== -->
+  <div id="formula-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="fm-title">Financial Calculation Logic</h2>
+        <button class="modal-close-btn" onclick="PoultryApp.closeFormulaModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="formula-box" id="fm-formula-text"></div>
+        
+        <div>
+          <h4 style="font-size:13px; margin-bottom:6px;">Common Operational Root Causes:</h4>
+          <ul id="fm-causes-list" style="font-size:12.5px; color:#334155; line-height:1.7; margin-left:20px;"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="PoultryApp.closeFormulaModal()">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: SUPERVISOR DETAILS                  -->
+  <!-- ========================================== -->
+  <div id="supervisor-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="sm-name">Supervisor Profile</h2>
+        <button class="modal-close-btn" onclick="PoultryApp.closeSupervisorModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; background:#F8FAFC; padding:16px; border-radius:6px; border:1px solid #E2E8F0;">
+          <div><span style="font-size:11px; color:#64748B;">Zone / District:</span> <b id="sm-district">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Visit Compliance:</span> <b id="sm-compliance" style="color:#059669;">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Assigned Farms:</span> <b id="sm-farms">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Visits Scheduled:</span> <b id="sm-scheduled">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Completed Today:</span> <b id="sm-completed" style="color:#059669;">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Pending Visits:</span> <b id="sm-pending" style="color:#DC2626;">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Distance Travelled:</span> <b id="sm-distance">-</b></div>
+          <div><span style="font-size:11px; color:#64748B;">Avg Visit Duration:</span> <b id="sm-duration">-</b></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="PoultryApp.closeSupervisorModal()">Close</button>
+        <button class="btn btn-primary" onclick="PoultryApp.openSmsDispatchModal(document.getElementById('sm-name').textContent, '+91 98480 23456'); PoultryApp.closeSupervisorModal();">Send SMS Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ENTERPRISE API KEYS & INTEGRATIONS  -->
+  <!-- ========================================== -->
+  <div id="api-keys-modal" class="modal-overlay">
+    <div class="modal-card large" style="max-width: 860px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 32px; height: 32px; border-radius: 6px; background: #EEF2FF; color: #4F46E5; display: flex; align-items: center; justify-content: center; font-size: 16px;">🔌</div>
+          <div>
+            <h2 style="font-size: 16px; font-weight: 700; margin: 0;">Enterprise API Keys & Integrations Hub</h2>
+            <p style="font-size: 11.5px; color: #64748B; margin: 0;">Configure live SMS gateways, cloud databases, AI intelligence, and external service credentials.</p>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="PoultryApp.closeApiKeysModal()">&times;</button>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="integ-tab-bar">
+        <button class="integ-tab-btn active" onclick="PoultryApp.switchIntegTab('sms', this)">
+          <span>📱</span> SMS & WhatsApp Alerts
+        </button>
+        <button class="integ-tab-btn" onclick="PoultryApp.switchIntegTab('database', this)">
+          <span>☁️</span> Cloud Database & Sync
+        </button>
+        <button class="integ-tab-btn" onclick="PoultryApp.switchIntegTab('external', this)">
+          <span>🤖</span> AI & External Services
+        </button>
+        <button class="integ-tab-btn" onclick="PoultryApp.switchIntegTab('traffic', this)">
+          <span>📡</span> Live API Console & Logs
+        </button>
+      </div>
+
+      <div class="modal-body" style="padding: 0; max-height: calc(85vh - 130px); overflow-y: auto;">
+        
+        <!-- ========================================== -->
+        <!-- TAB 1: SMS & WHATSAPP ALERTS GATEWAY       -->
+        <!-- ========================================== -->
+        <div id="integ-tab-sms" class="integ-tab-content active">
+          
+          <div class="integ-card">
+            <div class="integ-card-header">
+              <div class="integ-card-title">
+                <h3>Select Active SMS / WhatsApp Provider</h3>
+                <span class="badge badge-connected" id="sms-status-badge">● Active & Configured</span>
+              </div>
+              <select id="integ-sms-provider" class="form-control" style="width: 220px; font-weight: 600;" onchange="PoultryIntegrations.updateSMSProviderFields(this.value)">
+                <option value="twilio">Twilio Programmable SMS</option>
+                <option value="fast2sms">Fast2SMS (DLT / Quick SMS)</option>
+                <option value="whatsapp">WhatsApp Cloud API (Meta)</option>
+                <option value="webhook">Custom Webhook / Internal API</option>
+              </select>
+            </div>
+
+            <!-- Provider 1: Twilio Fields -->
+            <div id="sms-fields-twilio" class="sms-provider-fields">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group">
+                  <label>Twilio Account SID</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-twilio-sid" class="form-control" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-twilio-sid', this)">👁️ Reveal</button>
+                  </div>
+                  <div class="integ-hint">Find in <a href="https://console.twilio.com/" target="_blank">Twilio Console</a></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Twilio Auth Token</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-twilio-token" class="form-control" placeholder="auth_token_xxxxxxxxxxxx">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-twilio-token', this)">👁️ Reveal</button>
+                  </div>
+                  <div class="integ-hint">Keep secure & confidential</div>
+                </div>
+
+                <div class="form-group">
+                  <label>Sender Phone Number (E.164)</label>
+                  <input type="text" id="integ-twilio-from" class="form-control" placeholder="+12025550199 or +91...">
+                  <div class="integ-hint">Your provisioned Twilio number</div>
+                </div>
+
+                <div class="form-group">
+                  <label>Messaging Service SID (Optional)</label>
+                  <input type="text" id="integ-twilio-msg-sid" class="form-control" placeholder="MGxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                  <div class="integ-hint">For high-throughput pooled numbers</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Provider 2: Fast2SMS Fields -->
+            <div id="sms-fields-fast2sms" class="sms-provider-fields" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Fast2SMS Authorization / API Key</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-f2s-key" class="form-control" placeholder="Enter Fast2SMS API Key">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-f2s-key', this)">👁️ Reveal</button>
+                  </div>
+                  <div class="integ-hint">From <a href="https://www.fast2sms.com/dashboard/dev-api" target="_blank">Fast2SMS Dev Portal</a></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Route</label>
+                  <select id="integ-f2s-route" class="form-control">
+                    <option value="v3">v3 (Quick SMS API)</option>
+                    <option value="dlt">DLT (Principal Entity Approved)</option>
+                    <option value="otp">OTP Route</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Sender ID (6 Characters)</label>
+                  <input type="text" id="integ-f2s-sender" class="form-control" placeholder="PLTYOS" maxlength="6">
+                </div>
+              </div>
+            </div>
+
+            <!-- Provider 3: WhatsApp Cloud API Fields -->
+            <div id="sms-fields-whatsapp" class="sms-provider-fields" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>WhatsApp System User Access Token</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-wa-token" class="form-control" placeholder="EAAGxxxxxxxxxxxxxxxxxxxxxxxx">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-wa-token', this)">👁️ Reveal</button>
+                  </div>
+                  <div class="integ-hint">From <a href="https://developers.facebook.com/apps/" target="_blank">Meta for Developers Dashboard</a></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Phone Number ID</label>
+                  <input type="text" id="integ-wa-phone-id" class="form-control" placeholder="108492019482910">
+                </div>
+
+                <div class="form-group">
+                  <label>WhatsApp Business Account ID</label>
+                  <input type="text" id="integ-wa-bId" class="form-control" placeholder="WABA_992817402">
+                </div>
+              </div>
+            </div>
+
+            <!-- Provider 4: Custom Webhook Fields -->
+            <div id="sms-fields-webhook" class="sms-provider-fields" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Custom Webhook Endpoint URL</label>
+                  <input type="url" id="integ-webhook-url" class="form-control" placeholder="https://api.yourcompany.com/v1/sms-dispatch">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Secret Token / Authorization Header</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-webhook-token" class="form-control" placeholder="Bearer or HMAC secret">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-webhook-token', this)">👁️ Reveal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Test SMS Trigger -->
+            <div class="integ-actions-row">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label style="font-size: 11.5px; font-weight: 700; color: #475569; margin: 0;">Test Recipient:</label>
+                <input type="text" id="integ-test-sms-phone" class="form-control" value="+91 98480 12345" style="width: 150px; padding: 4px 8px; font-size: 12px;">
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="sms-test-result-label" class="integ-test-feedback" style="color: #059669;">Latency: ~142ms</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-test-sms-gateway" onclick="PoultryApp.testSMSGateway()">
+                  <span>⚡ Send Test SMS Ping</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px; padding: 12px; font-size: 12px; color: #1E40AF; display: flex; align-items: flex-start; gap: 10px;">
+            <span style="font-size: 16px;">💡</span>
+            <div>
+              <b>Automated Trigger Integration:</b> When supervisors miss daily inspections or when severe mortality spikes occur in the Alerts Center, PoultryOS immediately dispatches SMS alerts to supervisors & farmers using these configured credentials.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: CLOUD DATABASE & BACKEND SYNC       -->
+        <!-- ========================================== -->
+        <div id="integ-tab-database" class="integ-tab-content">
+          
+          <div class="integ-card">
+            <div class="integ-card-header">
+              <div class="integ-card-title">
+                <h3>Select Cloud Database / Backend</h3>
+                <span class="badge badge-connected" id="db-status-badge">● Connected (95ms)</span>
+              </div>
+              <select id="integ-db-provider" class="form-control" style="width: 220px; font-weight: 600;" onchange="PoultryIntegrations.updateDBProviderFields(this.value)">
+                <option value="firebase">Google Cloud Firestore / Firebase</option>
+                <option value="supabase">Supabase PostgreSQL</option>
+                <option value="rest">Custom REST Enterprise Backend</option>
+              </select>
+            </div>
+
+            <!-- DB 1: Firebase -->
+            <div id="db-fields-firebase" class="db-provider-fields">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group">
+                  <label>Firebase Web API Key</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-fb-key" class="form-control" placeholder="AIzaSy...">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-fb-key', this)">👁️ Reveal</button>
+                  </div>
+                  <div class="integ-hint">From <a href="https://console.firebase.google.com/" target="_blank">Firebase Project Settings</a></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Project ID</label>
+                  <input type="text" id="integ-fb-project" class="form-control" placeholder="poultryos-enterprise-prod">
+                  <div class="integ-hint">GCP / Firebase Project ID</div>
+                </div>
+
+                <div class="form-group">
+                  <label>App ID</label>
+                  <input type="text" id="integ-fb-appId" class="form-control" placeholder="1:892019283:web:8a992819">
+                </div>
+
+                <div class="form-group">
+                  <label>Firestore REST Database URL</label>
+                  <input type="text" id="integ-fb-url" class="form-control" placeholder="https://firestore.googleapis.com/v1/projects/...">
+                </div>
+              </div>
+            </div>
+
+            <!-- DB 2: Supabase -->
+            <div id="db-fields-supabase" class="db-provider-fields" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Supabase Project URL</label>
+                  <input type="url" id="integ-sb-url" class="form-control" placeholder="https://your-project.supabase.co">
+                  <div class="integ-hint">From <a href="https://app.supabase.com/" target="_blank">Supabase Project API Settings</a></div>
+                </div>
+
+                <div class="form-group">
+                  <label>Anon / Service Role API Key</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-sb-key" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6...">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-sb-key', this)">👁️ Reveal</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Table Prefix</label>
+                  <input type="text" id="integ-sb-prefix" class="form-control" placeholder="pos_">
+                </div>
+              </div>
+            </div>
+
+            <!-- DB 3: REST Custom -->
+            <div id="db-fields-rest" class="db-provider-fields" style="display: none;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Base API URL</label>
+                  <input type="url" id="integ-rest-url" class="form-control" placeholder="https://api.yourcompany.com/v1">
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Bearer Token / Authorization Header</label>
+                  <div class="integ-input-group">
+                    <input type="password" id="integ-rest-token" class="form-control" placeholder="Bearer pos_live_sec_...">
+                    <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-rest-token', this)">👁️ Reveal</button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Custom Request Headers (JSON)</label>
+                  <input type="text" id="integ-rest-headers" class="form-control" placeholder='{"X-Enterprise-Tenant": "apex-agro"}'>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connection Test & Sync Controls -->
+            <div class="integ-actions-row">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <label style="font-size: 11.5px; color: #475569; display: flex; align-items: center; gap: 4px; margin: 0; cursor: pointer;">
+                  <input type="checkbox" checked> Auto-sync Digital Farm Visits
+                </label>
+                <label style="font-size: 11.5px; color: #475569; display: flex; align-items: center; gap: 4px; margin: 0; cursor: pointer;">
+                  <input type="checkbox" checked> Auto-sync Mortality & Feed Audits
+                </label>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="db-test-result-label" class="integ-test-feedback" style="color: #059669;">Ping: 95ms (HTTP 200)</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-test-db-connection" onclick="PoultryApp.testDatabaseConnection()">
+                  <span>⚡ Test Connection</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="PoultryApp.syncAllRecordsNow()">
+                  <span>🔄 Sync Pending Now</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: AI & EXTERNAL SERVICES              -->
+        <!-- ========================================== -->
+        <div id="integ-tab-external" class="integ-tab-content">
+          
+          <!-- AI Diagnostics -->
+          <div class="integ-card">
+            <div class="integ-card-header">
+              <div class="integ-card-title">
+                <h3>Google Gemini AI Intelligence</h3>
+                <span class="badge badge-connected">● Active</span>
+              </div>
+              <select id="integ-ai-model" class="form-control" style="width: 180px;">
+                <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+                <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Gemini API Key</label>
+              <div class="integ-input-group">
+                <input type="password" id="integ-ai-key" class="form-control" placeholder="AIzaSy...">
+                <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-ai-key', this)">👁️ Reveal</button>
+              </div>
+              <div class="integ-hint">Used for AI Farm Diagnostics, Automated Mortality Predictions & CEO Briefs. Get from <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>.</div>
+            </div>
+          </div>
+
+          <!-- Weather API -->
+          <div class="integ-card">
+            <div class="integ-card-header">
+              <div class="integ-card-title">
+                <h3>OpenWeatherMap Climate & Heat-Stress API</h3>
+                <span class="badge badge-connected">● Active</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>OpenWeather API Key</label>
+              <div class="integ-input-group">
+                <input type="password" id="integ-weather-key" class="form-control" placeholder="owm_xxxxxxxxxxxx">
+                <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-weather-key', this)">👁️ Reveal</button>
+              </div>
+              <div class="integ-hint">Fetches real-time temperatures & humidity for Warangal, Karimnagar, Nalgonda, Vijayawada farms.</div>
+            </div>
+          </div>
+
+          <!-- Maps API -->
+          <div class="integ-card">
+            <div class="integ-card-header">
+              <div class="integ-card-title">
+                <h3>Google Maps Platform / GIS Satellite Layer</h3>
+                <span class="badge badge-connected">● Active</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Google Maps Platform API Key</label>
+              <div class="integ-input-group">
+                <input type="password" id="integ-maps-key" class="form-control" placeholder="AIzaSy...">
+                <button type="button" class="toggle-key-btn" onclick="PoultryIntegrations.toggleInputVisibility('integ-maps-key', this)">👁️ Reveal</button>
+              </div>
+              <div class="integ-hint">Powers satellite imagery, supervisor GPS routing, and live transport tracking.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: LIVE TRAFFIC CONSOLE & DEBUG LOGS   -->
+        <!-- ========================================== -->
+        <div id="integ-tab-traffic" class="integ-tab-content">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <p style="font-size: 12px; color: #64748B; margin: 0;">Real-time stream of outgoing API requests, payloads, status codes, and network latencies.</p>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary btn-sm" onclick="PoultryIntegrations.exportConfigJSON()">Export Log</button>
+              <button class="btn btn-secondary btn-sm" onclick="document.getElementById('api-traffic-log-container').innerHTML = ''; PoultryApp.showToast('Log cleared', 'info');">Clear Console</button>
+            </div>
+          </div>
+
+          <div class="traffic-log-wrapper">
+            <div id="api-traffic-log-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Controls -->
+      <div class="modal-footer" style="justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button class="btn btn-secondary btn-sm" onclick="PoultryIntegrations.resetToDefaults()">↺ Reset Demo Defaults</button>
+          <button class="btn btn-secondary btn-sm" onclick="PoultryIntegrations.exportConfigJSON()">📤 Export Config</button>
+          
+          <input type="file" id="integ-file-import" style="display: none;" accept=".json" onchange="if(this.files.length) PoultryIntegrations.importConfigJSON(this.files[0])">
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('integ-file-import').click()">📥 Import Config</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="btn btn-secondary" onclick="PoultryApp.closeApiKeysModal()">Close</button>
+          <button class="btn btn-primary" onclick="PoultryApp.saveApiKeysAndNotify()" style="font-weight: 700;">
+            ✓ Save & Activate All Keys
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: SMS DISPATCH DISPATCHER             -->
+  <!-- ========================================== -->
+  <div id="sms-dispatch-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:18px;">📱</span>
+          <h2>Dispatch Supervisor Alert</h2>
+        </div>
+        <button class="modal-close-btn" onclick="PoultryApp.closeSmsDispatchModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Recipient Name & Role</label>
+          <input type="text" id="sms-target-name" class="form-control" value="T. Ravinder Reddy (Warangal Hub)" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>Recipient Phone Number (E.164)</label>
+          <input type="text" id="sms-target-phone" class="form-control" value="+91 98480 34821">
+        </div>
+
+        <div class="form-group">
+          <label>Alert Template</label>
+          <select id="sms-template-select" class="form-control" onchange="PoultryApp.applySmsTemplate(this.value)">
+            <option value="overdue">Scheduled Farm Inspection Overdue (48h Warning)</option>
+            <option value="mortality">Critical Mortality Spike SOS Alert (>5.0%)</option>
+            <option value="feed">Unexplained Feed Variance Audit Request</option>
+            <option value="custom">Custom Message</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Message Content</label>
+          <textarea id="sms-message-body" class="form-control" rows="3" style="font-size:12.5px; line-height:1.4;">[PoultryOS ALERT] Farm F-0921 Warangal: Scheduled farm inspection overdue >48h. Please complete digital visit immediately.</textarea>
+          <div style="font-size:11px; color:#64748B; margin-top:4px; display:flex; justify-content:space-between;">
+            <span>Gateway: <b id="sms-active-provider-label">Twilio SMS</b></span>
+            <span>Character Count: <b id="sms-char-count">112</b> / 160</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="PoultryApp.closeSmsDispatchModal()">Cancel</button>
+        <button class="btn btn-primary" id="btn-send-sms-now" onclick="PoultryApp.executeSmsDispatch()" style="font-weight:700;">
+          🚀 Dispatch Message
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- LOGIN OVERLAY                              -->
+  <!-- ========================================== -->
+  <div id="login-overlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-icon">P</div>
+        <h1>PoultryOS</h1>
+        <p>Poultry Operations & Intelligence Platform</p>
+      </div>
+
+      <div class="demo-login-shortcuts">
+        <p>Quick Demo Persona Login</p>
+        <div class="shortcut-buttons">
+          <button class="shortcut-btn" onclick="PoultryApp.login('COO — Rajesh Varma')">👔 COO / Executive</button>
+          <button class="shortcut-btn" onclick="PoultryApp.login('Area Manager — K. Anand')">🏢 Area Manager</button>
+          <button class="shortcut-btn" onclick="PoultryApp.login('Supervisor — Ramesh Kumar')">📋 Field Supervisor</button>
+          <button class="shortcut-btn" onclick="PoultryApp.login('Auditor — Internal Audit')">🔍 Audit / Finance</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Company ID</label>
+        <input type="text" class="form-control" value="APEX-POULTRY-IN" readonly>
+      </div>
+
+      <div class="form-group">
+        <label>Corporate Email</label>
+        <input type="email" class="form-control" value="rajesh.varma@apexagro.in" placeholder="Enter corporate email">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" class="form-control" value="••••••••••••" placeholder="Enter password">
+      </div>
+
+      <button class="btn btn-primary" style="padding:10px; font-size:14px;" onclick="PoultryApp.login('COO — Rajesh Varma')">
+        Sign in to Operations Center
+      </button>
+
+      <div style="font-size:11px; text-align:center; color:#64748B;">
+        Demo environment — synthetic operational data
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart.js and Leaflet.js Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Application Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/visits.js"></script>
+  <script src="js/integrations.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
